@@ -144,7 +144,7 @@ public class Order extends javax.swing.JFrame {
         lblTotalPrice.setText("Total Price:");
 
         lblPizzaTypePrice.setFont(new java.awt.Font("Century Gothic", 0, 8)); // NOI18N
-        lblPizzaTypePrice.setForeground(new java.awt.Color(255, 0, 255));
+        lblPizzaTypePrice.setForeground(new java.awt.Color(0, 255, 51));
         lblPizzaTypePrice.setText("Php 60.00");
 
         btnAdd.setBackground(new java.awt.Color(0, 204, 51));
@@ -210,11 +210,11 @@ public class Order extends javax.swing.JFrame {
         jLabel9.setOpaque(true);
 
         lblSizePrice.setFont(new java.awt.Font("Century Gothic", 0, 8)); // NOI18N
-        lblSizePrice.setForeground(new java.awt.Color(255, 0, 255));
+        lblSizePrice.setForeground(new java.awt.Color(0, 255, 51));
         lblSizePrice.setText("Php 30.00");
 
         lblAddonsPrice.setFont(new java.awt.Font("Century Gothic", 0, 8)); // NOI18N
-        lblAddonsPrice.setForeground(new java.awt.Color(255, 0, 255));
+        lblAddonsPrice.setForeground(new java.awt.Color(0, 255, 51));
         lblAddonsPrice.setText("Php 0.00");
 
         txtCalculatedPrice.setBackground(new java.awt.Color(204, 204, 204));
