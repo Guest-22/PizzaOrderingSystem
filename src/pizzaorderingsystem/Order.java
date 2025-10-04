@@ -373,7 +373,20 @@ public class Order extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
+    // Updates total price per btn press.
+    private void updateTotalOrderPrice() {
+    DefaultTableModel model = (DefaultTableModel) tblOrder.getModel();
+    double totalAmount = 0.0;
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+        Object value = model.getValueAt(i, 5); 
+        if (value != null) {
+            totalAmount += Double.parseDouble(value.toString());
+        }
+    }
+
+    txtTotalOrderPrice.setText("Php " + String.format("%.2f", totalAmount));
+    }   
     
     public void loadSelectedRow(int row) {
     editingRow = row;
@@ -442,8 +455,7 @@ public class Order extends javax.swing.JFrame {
             totalAmount += price;
         }
         txtTotalOrderPrice.setText("Php " + String.format("%.2f", totalAmount));
-        
-        
+        updateTotalOrderPrice();
     }//GEN-LAST:event_btnAddActionPerformed
 
     // Created a method that auto-updates price when new option are selected.
@@ -572,6 +584,7 @@ public class Order extends javax.swing.JFrame {
         model.setValueAt(price, editingRow, 5);
 
         JOptionPane.showMessageDialog(null, "Order updated successfully!");
+        updateTotalOrderPrice();
         editingRow = -1; // reset after editing
         } catch (ArrayIndexOutOfBoundsException e){
             JOptionPane.showMessageDialog(null, "Error, no order selected.");
@@ -590,6 +603,7 @@ public class Order extends javax.swing.JFrame {
                 DefaultTableModel model = (DefaultTableModel) tblOrder.getModel();
                 model.removeRow(editingRow);
                 JOptionPane.showMessageDialog(null, "Order deleted successfully!");
+                updateTotalOrderPrice();
             }
             } catch (ArrayIndexOutOfBoundsException e){
                 JOptionPane.showMessageDialog(null, "Error, no order selected.");
